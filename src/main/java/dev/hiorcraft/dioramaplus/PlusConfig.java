@@ -24,6 +24,19 @@ public final class PlusConfig {
 	public boolean importHint = true;
 	/** Wegpunkt-Labels in der Welt nur beim Anschauen, und was dann dasteht; OFF lässt Dioramas Einstellung gelten. */
 	public LookLabels.Mode waypointLookLabel = LookLabels.Mode.OFF;
+	/** Wie Wegpunkte gezeichnet werden: Dioramas Stecknadel ein farbiges Quadrat mit den Initialen oder das Banner, das Vanilla auf Karten zeigt. */
+	public WaypointStyle waypointStyle = WaypointStyle.PIN;
+
+	public enum WaypointStyle {
+		PIN,
+		SQUARE,
+		BANNER
+	}
+
+	/** Der Rahmen um die Köpfe auf dem Radar; aus zeichnet sie ganz ohne. */
+	public boolean radarOutline = true;
+	/** Regen auf Dioramas Karte zeigen, solange es in der Welt regnet. */
+	public boolean mapRain = true;
 	/** Der Flüsterbefehl des Servers ohne Schrägstrich, mit dem Zeichnungen geteilt werden. */
 	public String shareCommand = "msg";
 	/** Serveradressen (klein geschrieben), deren Level-IDs ignoriert werden: eine Karte pro Adresse. */

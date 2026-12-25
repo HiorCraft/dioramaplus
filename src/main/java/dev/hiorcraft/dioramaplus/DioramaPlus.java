@@ -24,6 +24,7 @@ public final class DioramaPlus implements ClientModInitializer {
 	public void onInitializeClient() {
 		PlusConfig.get();
 		// Erst wenn das Spiel steht: Diorama meldet seine Kanäle in seinem eigenen Start an.
+		MapRain.register();
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> TrackerBridge.start());
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			TrackerBridge.tick();

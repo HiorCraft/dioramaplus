@@ -48,5 +48,12 @@
 	"dioramaplus.waypointlabels.off": "Waypoint labels in the world: as set in Diorama.",
 	"dioramaplus.waypointlabels.name": "Waypoint labels in the world: only when looked at, the name.",
 	"dioramaplus.waypointlabels.name_distance": "Waypoint labels in the world: only when looked at, name and distance.",
-	"dioramaplus.waypointlabels.distance": "Waypoint labels in the world: only when looked at, the distance."
+	"dioramaplus.waypointlabels.distance": "Waypoint labels in the world: only when looked at, the distance.",
+	"dioramaplus.waypointstyle.pin": "Waypoints: Diorama's pins.",
+	"dioramaplus.waypointstyle.square": "Waypoints: coloured squares with initials.",
+	"dioramaplus.waypointstyle.banner": "Waypoints: vanilla map banners in the matching colour.",
+	"dioramaplus.radaroutline.on": "Radar: heads with an outline.",
+	"dioramaplus.radaroutline.off": "Radar: heads without an outline.",
+	"dioramaplus.maprain.on": "Rain on the map: on.",
+	"dioramaplus.maprain.off": "Rain on the map: off."
 }

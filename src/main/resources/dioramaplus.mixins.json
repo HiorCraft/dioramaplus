@@ -3,6 +3,8 @@
 	"package": "dev.hiorcraft.dioramaplus.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"PinsMixin",
+		"RadarMixin",
 		"TrackedPlayersMixin",
 		"WaypointHudMixin",
 		"WorldKeyMixin"

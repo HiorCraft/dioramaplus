@@ -20,7 +20,9 @@ import net.minecraft.network.chat.MutableComponent;
 /**
  * {@code /dioramaplus import [<Karte> | stop]}, {@code /dioramaplus drawings export [<Name>]},
  * {@code /dioramaplus drawings import <Name> | clipboard} {@code /dioramaplus levelid [ignore | use]} und
- * {@code /dioramaplus waypointlabels [off | name | name_distance | distance]}.
+ * {@code /dioramaplus waypointlabels [off | name | name_distance | distance]},
+ * {@code /dioramaplus waypointstyle [pin | square | banner]},
+ * {@code /dioramaplus radaroutline [on | off]}, {@code /dioramaplus maprain [on | off]}.
  */
 final class PlusCommand {
 	private PlusCommand() {
@@ -82,6 +84,19 @@ final class PlusCommand {
 				.then(ClientCommands.literal("name").executes(context -> lookLabels(context.getSource(), LookLabels.Mode.NAME)))
 				.then(ClientCommands.literal("name_distance").executes(context -> lookLabels(context.getSource(), LookLabels.Mode.NAME_DISTANCE)))
 				.then(ClientCommands.literal("distance").executes(context -> lookLabels(context.getSource(), LookLabels.Mode.DISTANCE))))
+			.then(ClientCommands.literal("waypointstyle")
+				.executes(context -> waypointStyle(context.getSource(), null))
+				.then(ClientCommands.literal("pin").executes(context -> waypointStyle(context.getSource(), PlusConfig.WaypointStyle.PIN)))
+				.then(ClientCommands.literal("square").executes(context -> waypointStyle(context.getSource(), PlusConfig.WaypointStyle.SQUARE)))
+				.then(ClientCommands.literal("banner").executes(context -> waypointStyle(context.getSource(), PlusConfig.WaypointStyle.BANNER))))
+			.then(ClientCommands.literal("radaroutline")
+				.executes(context -> radarOutline(context.getSource(), null))
+				.then(ClientCommands.literal("on").executes(context -> radarOutline(context.getSource(), true)))
+				.then(ClientCommands.literal("off").executes(context -> radarOutline(context.getSource(), false))))
+			.then(ClientCommands.literal("maprain")
+				.executes(context -> mapRain(context.getSource(), null))
+				.then(ClientCommands.literal("on").executes(context -> mapRain(context.getSource(), true)))
+				.then(ClientCommands.literal("off").executes(context -> mapRain(context.getSource(), false))))
 			.then(ClientCommands.literal("levelid")
 				.executes(context -> levelId(context.getSource(), null))
 				.then(ClientCommands.literal("ignore").executes(context -> levelId(context.getSource(), true)))
@@ -96,6 +111,37 @@ final class PlusCommand {
 		}
 		LookLabels.Mode now = config.waypointLookLabel == null ? LookLabels.Mode.OFF : config.waypointLookLabel;
 		source.sendFeedback(Component.translatable("dioramaplus.waypointlabels." + now.id()));
+		return 1;
+	}
+
+	private static int waypointStyle(FabricClientCommandSource source, PlusConfig.WaypointStyle style) {
+		PlusConfig config = PlusConfig.get();
+		if (style != null) {
+			config.waypointStyle = style;
+			config.save();
+		}
+		PlusConfig.WaypointStyle now = config.waypointStyle == null ? PlusConfig.WaypointStyle.PIN : config.waypointStyle;
+		source.sendFeedback(Component.translatable("dioramaplus.waypointstyle." + now.name().toLowerCase(java.util.Locale.ROOT)));
+		return 1;
+	}
+
+	private static int radarOutline(FabricClientCommandSource source, Boolean on) {
+		PlusConfig config = PlusConfig.get();
+		if (on != null) {
+			config.radarOutline = on;
+			config.save();
+		}
+		source.sendFeedback(Component.translatable(config.radarOutline ? "dioramaplus.radaroutline.on" : "dioramaplus.radaroutline.off"));
+		return 1;
+	}
+
+	private static int mapRain(FabricClientCommandSource source, Boolean on) {
+		PlusConfig config = PlusConfig.get();
+		if (on != null) {
+			config.mapRain = on;
+			config.save();
+		}
+		source.sendFeedback(Component.translatable(config.mapRain ? "dioramaplus.maprain.on" : "dioramaplus.maprain.off"));
 		return 1;
 	}
 

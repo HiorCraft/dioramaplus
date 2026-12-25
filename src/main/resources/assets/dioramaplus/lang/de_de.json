@@ -48,5 +48,12 @@
 	"dioramaplus.waypointlabels.off": "Wegpunkt-Labels in der Welt: wie in Diorama eingestellt.",
 	"dioramaplus.waypointlabels.name": "Wegpunkt-Labels in der Welt: nur beim Anschauen, der Name.",
 	"dioramaplus.waypointlabels.name_distance": "Wegpunkt-Labels in der Welt: nur beim Anschauen, Name und Entfernung.",
-	"dioramaplus.waypointlabels.distance": "Wegpunkt-Labels in der Welt: nur beim Anschauen, die Entfernung."
+	"dioramaplus.waypointlabels.distance": "Wegpunkt-Labels in der Welt: nur beim Anschauen, die Entfernung.",
+	"dioramaplus.waypointstyle.pin": "Wegpunkte: Dioramas Stecknadeln.",
+	"dioramaplus.waypointstyle.square": "Wegpunkte: farbige Quadrate mit Initialen.",
+	"dioramaplus.waypointstyle.banner": "Wegpunkte: Vanilla-Kartenbanner in der passenden Farbe.",
+	"dioramaplus.radaroutline.on": "Radar: Köpfe mit Rahmen.",
+	"dioramaplus.radaroutline.off": "Radar: Köpfe ohne Rahmen.",
+	"dioramaplus.maprain.on": "Regen auf der Karte: an.",
+	"dioramaplus.maprain.off": "Regen auf der Karte: aus."
 }

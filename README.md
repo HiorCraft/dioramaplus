@@ -2,7 +2,7 @@
   <img src="src/main/resources/assets/dioramaplus/icon.png" alt="Diorama Plus icon" width="128">
 </p>
 
-<center>  ### Diorama Plus
+<h1 align="center">Diorama Plus</h1>
 
 ---
 
@@ -25,6 +25,9 @@ adds a few fixes and options Diorama does not have.
 | Export and import drawings as file or code | `/dioramaplus drawings export`, `drawings import` |
 | Share drawings by private message | `/dioramaplus drawings share <player>` |
 | Waypoint labels only when looked at | `/dioramaplus waypointlabels` |
+| Waypoints as coloured squares or vanilla map banners | `/dioramaplus waypointstyle` |
+| Radar heads without an outline | `/dioramaplus radaroutline off` |
+| Rain on the map while it rains | `/dioramaplus maprain` |
 | One map per server instead of one per level ID | `/dioramaplus levelid` |
 | Tracked players next to Xaero's mods | automatic |
 | No crash with cosmetics mods | automatic |
@@ -75,6 +78,25 @@ but gets an offer with `[Import]`.
 world only while the crosshair points at it: the name, name and distance, or the distance alone.
 `off` goes back to Diorama's own setting; without an argument the command shows the current state.
 
+## Waypoint style
+
+`/dioramaplus waypointstyle square` draws waypoints as a coloured square with their initials instead
+of Diorama's pins, `banner` as the banner vanilla shows on maps, in the dye colour closest to the waypoint's, in the world and on the map;
+`pin` goes back. Waypoints with a picture of their own (bed, portal, a chosen icon) and death points
+keep Diorama's look.
+
+## Radar outline
+
+`/dioramaplus radaroutline off` draws the heads on the radar without the frame around them; `on`
+brings it back. Diorama itself can only switch the frame from the mob type's colour to black
+("Colour by mob type" in its radar settings).
+
+## Rain on the map
+
+While it rains in the world, the map screen shows falling drops and a slight dark veil.
+`/dioramaplus maprain off` turns it off, `on` back on. It follows the weather where you are, also
+when the map shows another dimension.
+
 ## Level IDs
 
 If a server keeps sending different level IDs for the same world, Diorama creates a new map every
@@ -99,6 +121,9 @@ players up by ID (the NoRisk Client's cosmetics, for example) crash the game whe
 |---|---|---|
 | `importHint` | `true` | Say once per world that there are Xaero maps to import |
 | `waypointLookLabel` | `OFF` | `NAME`, `NAME_DISTANCE` or `DISTANCE`; same as the command |
+| `waypointStyle` | `PIN` | `SQUARE` or `BANNER`; same as the command |
+| `radarOutline` | `true` | `false` draws radar heads without an outline |
+| `mapRain` | `true` | Show rain on the map screen while it rains |
 | `shareCommand` | `msg` | The server's whisper command, without the slash |
 | `trackedPlayersWithXaero` | `true` | Hand tracked players to Diorama when Xaero's World Map is installed |
 | `ignoreLevelIds` | empty | Server addresses whose level IDs are ignored |
@@ -107,9 +132,9 @@ players up by ID (the NoRisk Client's cosmetics, for example) crash the game whe
 
 - Xaero's map files are only read, never changed or deleted.
 - Diorama is not bundled; the addon stays a separate jar.
-- Map import, tracked players, level IDs, waypoint labels and the crash fix hook into classes that
+- Map import, tracked players, level IDs, waypoint labels, waypoint style, radar outline and the crash fix hook into classes that
   are not part of Diorama's API (`SavedChunkImport`, `ChunkSave`, `XaeroChannels`, `WorldKey`,
-  `TrackedPlayers`, `WaypointHud`), through three mixins and one reflective call. If Diorama changes
+  `TrackedPlayers`, `WaypointHud`, `Pins`, `Radar`), through five mixins and one reflective call. If Diorama changes
   them, the affected part switches itself off instead of crashing, and the map import says so in
   the log. After a Diorama update: rebuild and check.
 
