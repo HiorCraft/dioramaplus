@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "dioramaplus",
+	"version": "${version}",
+	"name": "Diorama Plus",
+	"description": "Addon for Diorama: imports explored maps from Xaero's World Map, shows server-tracked players next to Xaero's mods and can pin a server to one map. Contains no code and no files from Xaero's mods.",
+	"authors": [
+		"hiorcraft"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/dioramaplus/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.hiorcraft.dioramaplus.DioramaPlus"
+		]
+	},
+	"mixins": [
+		{
+			"config": "dioramaplus.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*",
+		"diorama": ">=${diorama_version}"
+	},
+	"custom": {
+		"dioramaplus": {
+			"tested": {
+				"diorama": "${diorama_version}"
+			}
+		}
+	}
+}

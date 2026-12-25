@@ -1,0 +1,13 @@
+{
+	"required": false,
+	"package": "dev.hiorcraft.dioramaplus.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"TrackedPlayersMixin",
+		"WaypointHudMixin",
+		"WorldKeyMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}
