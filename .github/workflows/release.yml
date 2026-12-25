@@ -1,0 +1,60 @@
+# Publishes a GitHub Release when a version branch (version/<minecraft version>, e.g.
+# version/26.4.1) is pushed.
+#
+# The mod version comes from "mod_version" in gradle.properties. A release is only created if that
+# version has not been released for this Minecraft version yet - so to publish a new release,
+# raise "mod_version" in gradle.properties and push. Pushes without a version bump just skip.
+
+name: release
+on:
+  push:
+    branches:
+      - 'version/**'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: determine version
+        id: version
+        run: |
+          mod_version="$(grep -E '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')"
+          mc_version="${GITHUB_REF_NAME#version/}"
+          tag="v${mod_version}-${mc_version}"
+          echo "full=${mod_version}+${mc_version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $tag already exists - nothing to do."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: validate gradle wrapper
+        if: steps.version.outputs.publish == 'true'
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        if: steps.version.outputs.publish == 'true'
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: build
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build -Pmod_version="${{ steps.version.outputs.full }}"
+      - name: publish release
+        if: steps.version.outputs.publish == 'true'
+        run: >
+          gh release create "${{ steps.version.outputs.tag }}"
+          build/libs/dioramaplus-*.jar
+          --target "$GITHUB_SHA"
+          --title "Diorama Plus ${{ steps.version.outputs.full }}"
+          --generate-notes
