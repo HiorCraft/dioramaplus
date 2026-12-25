@@ -2,7 +2,7 @@
   <img src="src/main/resources/assets/dioramaplus/icon.png" alt="Diorama Plus icon" width="128">
 </p>
 
-# Diorama Plus
+<center>  ### Diorama Plus
 
 ---
 
